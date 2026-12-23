@@ -4,7 +4,6 @@ struct SettingsView: View {
     @EnvironmentObject var store: AppStore
     @Environment(\.dismiss) private var dismiss
     @State private var clientID: String = ""
-    @State private var clientSecret: String = ""
     @State private var message: String = ""
     @State private var isWorking = false
 
@@ -22,12 +21,11 @@ struct SettingsView: View {
                     TextField("Client ID", text: $clientID)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                    SecureField("Client Secret", text: $clientSecret)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                    Button("Lưu Client ID / Secret") {
+                    Text("Dùng OAuth client loại iOS nên không cần Client Secret.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    Button("Lưu Client ID") {
                         store.auth.clientID = clientID
-                        store.auth.clientSecret = clientSecret
                         message = "Đã lưu. Giờ bấm Đăng nhập Google nhé."
                     }
                     .frame(minHeight: 44)
@@ -63,9 +61,8 @@ struct SettingsView: View {
                     1. Mở console.cloud.google.com, tạo project mới.
                     2. APIs & Services > Library > bật "Google Drive API".
                     3. OAuth consent screen: chọn External, điền tên app, thêm email của ALang vào "Test users".
-                    4. Credentials > Create Credentials > OAuth client ID > loại "Desktop app".
-                    5. Sao chép Client ID và Client Secret dán vào ô phía trên, bấm Lưu rồi Đăng nhập Google.
-                    Bundle ID của app: com.alang.sonydrive
+                    4. Credentials > Create Credentials > OAuth client ID > loại "iOS", điền Bundle ID: com.alang.sonydrive.
+                    5. Sao chép Client ID dán vào ô phía trên, bấm Lưu rồi Đăng nhập Google. Client iOS không có Client Secret.
                     """)
                     .font(.footnote)
                 }
@@ -78,14 +75,12 @@ struct SettingsView: View {
             }
             .onAppear {
                 clientID = store.auth.clientID
-                clientSecret = store.auth.clientSecret
             }
         }
     }
 
     private func signIn() async {
         store.auth.clientID = clientID
-        store.auth.clientSecret = clientSecret
         isWorking = true
         defer { isWorking = false }
         do {

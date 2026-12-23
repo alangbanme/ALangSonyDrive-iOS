@@ -11,7 +11,7 @@ Có 2 chế độ:
 
 ### Chuẩn bị 1 lần
 
-1. Tạo Google OAuth Client ID (xem mục dưới), mở app > Cài đặt (bánh răng), dán Client ID/Secret, bấm **Đăng nhập Google**.
+1. Tạo Google OAuth Client ID (xem mục dưới), mở app > Cài đặt (bánh răng), dán Client ID, bấm **Đăng nhập Google**.
 2. Trong Cài đặt, đặt tên folder Drive (mặc định `Sony A7 V`).
 
 ### Mỗi buổi chụp
@@ -46,8 +46,8 @@ Có 2 chế độ:
 1. Mở https://console.cloud.google.com, tạo project mới.
 2. **APIs & Services > Library**: tìm và bật **Google Drive API**.
 3. **OAuth consent screen**: chọn **External**, điền tên app, thêm email Google của ALang vào **Test users**.
-4. **Credentials > Create Credentials > OAuth client ID**: loại **Desktop app**.
-5. Sao chép **Client ID** và **Client Secret**, dán vào app > Cài đặt > Lưu > Đăng nhập Google.
+4. **Credentials > Create Credentials > OAuth client ID**: loại **iOS**, điền **Bundle ID**: `com.alang.sonydrive`.
+5. Sao chép **Client ID** (client iOS không có Client Secret), dán vào app > Cài đặt > Lưu > Đăng nhập Google.
 
 App chỉ xin quyền `drive.file`: chỉ nhìn thấy và tạo file/folder do chính app tạo trên Drive, không đọc toàn bộ Drive của ALang. Refresh token lưu trong Keychain của iPhone.
 
@@ -67,6 +67,6 @@ Bundle ID của app: `com.alang.sonydrive`.
 - `ALangSonyDrive/DriveAuth.swift` — OAuth2 PKCE tự implement, refresh token trong Keychain.
 - `ALangSonyDrive/DriveUploader.swift` — Google Drive API, resumable upload từng khúc 8 MB.
 - `ALangSonyDrive/ContentView.swift` — giao diện tiếng Việt, nút lớn, trạng thái realtime.
-- `ALangSonyDrive/SettingsView.swift` — Cài đặt Client ID/Secret, folder Drive, hướng dẫn tạo OAuth client.
+- `ALangSonyDrive/SettingsView.swift` — Cài đặt Client ID, folder Drive, hướng dẫn tạo OAuth client.
 - `project.yml` — cấu hình XcodeGen sinh project khi build.
 - `build-ipa.yml` — workflow GitHub Actions build unsigned IPA (để ở root, ALang tự chuyển vào `.github/workflows`).
